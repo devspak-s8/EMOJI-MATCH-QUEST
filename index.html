@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Match Quest - Mario Style Memory Game</title>
+    <meta name="description" content="Challenge your memory with this Mario-themed matching game. Multiple levels, themes, and exciting sound effects!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="/">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background Music Controls -->
+        <div id="music-controls">
+            <button id="music-toggle" aria-label="Toggle background music">🎵</button>
+            <button id="sound-toggle" aria-label="Toggle sound effects">🔊</button>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="hero-section">
+                <div class="hero-image">
+                    <img src="assets/mario-hero-banner.jpg" alt="Mario Memory Game Hero Banner" id="hero-banner">
+                </div>
+                <h1 class="game-title">EMOJI MATCH QUEST</h1>
+                <div class="level-display">Level: <span id="current-level">1</span></div>
+            </div>
+
+            <div class="menu-panel">
+                <!-- Theme Selection -->
+                <div class="setting-group">
+                    <h3>Choose Theme</h3>
+                    <div class="theme-grid">
+                        <button class="theme-btn active" data-theme="emojis">
+                            <div class="theme-icon">😀</div>
+                            <div class="theme-label">Emojis</div>
+                        </button>
+                        <button class="theme-btn" data-theme="food">
+                            <div class="theme-icon">🍕</div>
+                            <div class="theme-label">Food</div>
+                        </button>
+                        <button class="theme-btn" data-theme="animals">
+                            <div class="theme-icon">🐶</div>
+                            <div class="theme-label">Animals</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="setting-group">
+                    <h3>Choose Difficulty</h3>
+                    <div class="difficulty-grid">
+                        <button class="difficulty-btn active" data-difficulty="easy">
+                            <div class="difficulty-label">Easy</div>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <div class="difficulty-label">Hard</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button id="start-btn" class="btn-mario">START GAME</button>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h3>How to Play</h3>
+                    <ul>
+                        <li>• Flip cards to find matching pairs</li>
+                        <li>• +100 points for each match</li>
+                        <li>• -10 points for each miss</li>
+                        <li>• +10 seconds for correct match</li>
+                        <li>• -5 seconds for wrong attempt</li>
+                        <li>• Complete all levels to win!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Game Header -->
+            <header class="game-header">
+                <div class="header-left">
+                    <div class="stat-item score-display">
+                        Score: <span id="game-score">0</span>
+                    </div>
+                    <div class="stat-item level-display">
+                        Level: <span id="game-level">1</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="stat-item timer-display">
+                        Time: <span id="game-timer">60</span>s
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="pause-btn" class="btn-coin">PAUSE</button>
+                    <button id="restart-btn" class="btn-luigi">RESTART</button>
+                </div>
+            </header>
+
+            <!-- Game Grid -->
+            <main class="game-area">
+                <div id="game-grid" class="game-grid"></div>
+            </main>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    Matches: <span id="matches-count">0</span>/<span id="total-pairs">8</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Game Modal -->
+        <div id="end-modal" class="modal">
+            <div class="modal-content">
+                <div id="modal-icon" class="modal-icon">🏆</div>
+                <h2 id="modal-title">Level Complete!</h2>
+                <div class="modal-stats">
+                    <div class="stat">Final Score: <span id="final-score">0</span></div>
+                    <div class="stat">Level Reached: <span id="final-level">1</span></div>
+                    <div class="stat">Time Bonus: <span id="time-bonus">0</span></div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="next-level-btn" class="btn-mario">NEXT LEVEL</button>
+                    <button id="play-again-btn" class="btn-luigi">PLAY AGAIN</button>
+                    <button id="menu-btn" class="btn-coin">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <h2>Game Paused</h2>
+                <div class="modal-buttons">
+                    <button id="resume-btn" class="btn-mario">RESUME</button>
+                    <button id="pause-restart-btn" class="btn-luigi">RESTART</button>
+                    <button id="pause-menu-btn" class="btn-coin">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="assets/sounds/background-music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="voice-instructions">
+        <source src="assets/sounds/instructions.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="flip-sound">
+        <source src="assets/sounds/flip.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="match-sound">
+        <source src="assets/sounds/match.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="miss-sound">
+        <source src="assets/sounds/miss.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="win-sound">
+        <source src="assets/sounds/win.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="lose-sound">
+        <source src="assets/sounds/lose.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="level-up-sound">
+        <source src="assets/sounds/level-up.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
